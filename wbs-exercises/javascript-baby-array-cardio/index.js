@@ -19,9 +19,11 @@ console.log(" ═══ 1. Variables ══════════════�
 
 // Declare two variables, one with const and one with let
 // Give each one any value you'd like (string, number, array, object, boolean)
-
+const myNumber = 100;
+let myName = "Dunn";
 
 // Log the values of each one of them to the console
+console.log("myNumber:", myNumber, "myName:", myName);
 
 
 // ═══ 2. ES5 Functions ══════════════════════════════════════════════════════
@@ -30,10 +32,24 @@ console.log(" ═══ 2. ES5 Functions ═════════════
 // Create an ES5 function (function declaration or function expression) with
 // no parameters that prints a string to the console. Then call it.
 
+function coolFunc() {
+  return `This is a cool function declaration`;
+}
+
+const exprFunc = (sum) => {
+  return sum * sum;
+};
+console.log(exprFunc(5));
 
 // Create an ES5 function that takes 2 parameters and **RETURNS** a string that
 // includes those 2 parameters using template literal. Then log the value of
 // that function to the console.
+
+function square(num, mul = 5) {
+  return num * mul;
+}
+
+console.log(square(50));
 
 
 // ═══ 3. ES6 Arrow Functions ════════════════════════════════════════════════
@@ -43,19 +59,30 @@ console.log("═══ 3. ES6 Arrow Functions ═══════════�
 // (arrow function)
 
 
+const coolFunc_2 = () => {
+  return `This is a cool function declaration`;
+};
+
+
 // ═══ 4. Arrays ═════════════════════════════════════════════════════════════
 console.log("═══ 4. Arrays ═════════════════════════════════════════════════════════════");
 
 // Create an array containing 5 elements.
 
+const myArray = [2, 4, 6, 8, 10, 12];
+
 
 // Log the first 2 values to the console
+
+console.log(myArray[0], myArray[1]);
 
 
 // Log the last element in the array to the console
 
-
+console.log(myArray[myArray.length]);
 // Log elements 3 and 4 in the array to the console
+
+console.log(myArray[2], myArray[3]);
 
 
 // ═══ 5. Objects ════════════════════════════════════════════════════════════
