@@ -44,7 +44,7 @@ numbers.forEach((number, index) => {
     sum=sum+number
 });
 // TODO: print the final sum (outside the forEach!)
-  console.log(`Sum: ${sum}`);
+console.log(`Sum: ${sum}`);
 
 
 // ─── 4. New Array with Squared Values ──────────────────────────────────────
