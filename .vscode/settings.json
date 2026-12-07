@@ -2,7 +2,7 @@
   "css.lint.unknownAtRules": "ignore",
   "liveServer.settings.port": 5501,
   "editor.formatOnSave": true,
-  "editor.formatOnSaveMode": "modifications",
+  "editor.formatOnSaveMode": "file",
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
