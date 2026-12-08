@@ -31,7 +31,7 @@ function showSuccess(contentEl) {
 // Submit handler
 // ─────────────────────────────────────────────
 form.addEventListener("submit", (event) => {
-  event.preventDefault(); // stop the page from reloading
+  event.preventDefault();
 
   const data = {
     name: nameInput.value.trim(),
