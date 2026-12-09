@@ -8,7 +8,7 @@ async function getJSON(url) {
   if (!res.ok) throw new Error(`Request failed: ${res.status} (${url})`);
   return res.json();
 }
-
+// Build Pokemeon Badge pills color
 const typeColors = {
   normal: "bg-gray-200 text-gray-800",
   fire: "bg-orange-100 text-orange-800",
@@ -29,18 +29,12 @@ const typeColors = {
   steel: "bg-slate-200 text-slate-800",
   fairy: "bg-rose-100 text-rose-800",
 };
-// Useful fields on each Pokémon detail object:
-//   pokemon.id                         → 1
-//   pokemon.name                       → "bulbasaur"
-//   pokemon.sprites.front_default      → small pixel sprite URL
-//   pokemon.sprites.other['official-artwork'].front_default → large artwork URL
-//   pokemon.types                      → [{ slot: 1, type: { name: "grass" } }, { slot: 2, type: { name: "poison" } }]
 
-// Build one card element for a single Pokémon.
+// Build Pokemeon Card
 function createPokemonCard(pokemon) {
   const card = document.createElement("div");
 
-  // ...build the card here ${}
+  // Pokemeon Card Html
 
   card.innerHTML = `<!-- Card Container -->
   <div class="h-full max-w-sm bg-white border border-gray-200 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">

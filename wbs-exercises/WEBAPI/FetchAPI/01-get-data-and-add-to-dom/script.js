@@ -20,7 +20,7 @@ function createTodoItem(todo) {
 
 function renderTodos(todos) {
   todoList.innerHTML = "";
-  todos.forEach((todo) => todoList.appendChild(createTodoItem(todo)));
+  todos.forEach((todo) => todoList.append(createTodoItem(todo)));
 }
 
 const getTodos = async () => {
