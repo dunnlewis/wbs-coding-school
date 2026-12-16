@@ -12,6 +12,11 @@
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
     "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
   }
 }
