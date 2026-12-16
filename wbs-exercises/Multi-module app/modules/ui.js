@@ -50,9 +50,66 @@ export const createProductCard = (product, onAdd) => {
   return card;
 };
 
+// createCartItem: Build one cart item. Call onRemove(product) when its button is clicked.
+export const createCartItem = (product, onRemove) => {
+  const li = document.createElement("li");
+  li.className =
+    "flex items-center justify-between py-2 border-b border-gray-200";
+
+  li.innerHTML = `
+    <div class="flex items-center gap-4">
+      <img class="w-12 h-12 object-contain" src="${product.image}" alt="${product.title}">
+      <div>
+        <h3 class="text-sm font-semibold text-gray-900">${product.title}</h3>
+        <p class="text-sm text-gray-500">$${product.price.toFixed(2)}</p>
+      </div>
+    </div>
+    <button class="remove-btn bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded hover:bg-red-600">
+      Remove
+    </button>
+  `;
+
+  li.querySelector(".remove-btn").addEventListener("click", () =>
+    onRemove(product),
+  );
+  return li;
+};
+
+export const renderCartItems = (cart, container, onRemove) => {
+  container.innerHTML = "";
+  cart.forEach((product) => {
+    const item = createCartItem(product, onRemove);
+    container.append(item);
+  });
+};
+
+export const updateCartTotal = (cart, totalElement) => {
+  const total = cart.reduce((sum, product) => sum + product.price, 0);
+  totalElement.textContent = `$${total.toFixed(2)}`;
+};
+
+// Product filter Html
+export const createFilterControls = (categories, onFilterChange) => {
+  const filterContainer = document.createElement("div");
+  filterContainer.className = "flex gap-2 mb-4";
+
+  // Create a button for each category
+  categories.forEach((category) => {
+    const button = document.createElement("button");
+    button.textContent = category;
+    button.className =
+      "bg-slate-100 text-slate-800 text-sm font-semibold px-3 py-1 rounded-full hover:bg-slate-200";
+    button.addEventListener("click", () => onFilterChange(category));
+    filterContainer.appendChild(button);
+  });
+
+  return filterContainer;
+};
+
 // Render all products into the container
 export const renderProducts = (products, container, onAdd) => {
   // TODO: loop over products and append a card for each
+  container.innerHTML = "";
   for (const product of products) {
     const card = createProductCard(product, onAdd);
     container.append(card);
@@ -69,4 +126,47 @@ export const updateCartCount = (count) => {
 //Filter products by category and return a new array
 export const filterProductsByCategory = (products, category) => {
   return products.filter((product) => product.category === category);
+};
+
+export const sortProductsByPrice = (products, ascending = true) => {
+  return products.sort((a, b) => {
+    if (ascending) {
+      return a.price - b.price;
+    } else {
+      return b.price - a.price;
+    }
+  });
+};
+
+export const searchProductsByTitle = (products, searchTerm) => {
+  const lowerCaseSearchTerm = searchTerm.toLowerCase();
+  return products.filter((product) =>
+    product.title.toLowerCase().includes(lowerCaseSearchTerm),
+  );
+};
+export const getUniqueCategories = (products) => {
+  const categories = products.map((product) => product.category);
+  return [...new Set(categories)];
+};
+
+export const getPriceRange = (products) => {
+  const prices = products.map((product) => product.price);
+  const minPrice = Math.min(...prices);
+  const maxPrice = Math.max(...prices);
+  return { min: minPrice, max: maxPrice };
+};
+
+export const getAverageRating = (products) => {
+  const totalRating = products.reduce(
+    (sum, product) => sum + product.rating.rate,
+    0,
+  );
+  return totalRating / products.length;
+};
+
+export const getTotalCartValue = (cart) => {
+  return cart.reduce((total, product) => total + product.price, 0);
+};
+export const getProductsByRating = (products, minRating) => {
+  return products.filter((product) => product.rating.rate >= minRating);
 };

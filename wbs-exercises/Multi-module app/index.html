@@ -8,9 +8,18 @@
   </head>
   <body class="bg-gray-100 text-gray-800">
     <header class="bg-slate-900 text-white">
-      <div class="container mx-auto flex items-center justify-between p-4">
+      <div class="container mx-auto flex items-center justify-between p-4 mb-4">
         <h1 class="text-2xl font-bold">Fake Store</h1>
-        <div class="font-semibold">Cart: <span id="cart-count">0</span></div>
+
+        <div class="font-semibold">
+          <button
+            id="view-cart-button"
+            class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
+          >
+            View Cart
+          </button>
+          Cart: <span id="cart-count">0</span>
+        </div>
       </div>
     </header>
 
@@ -31,6 +40,66 @@
         Error loading products. Please try again.
       </div>
       <div id="filterButtons"></div>
+      <!-- Cart results that are saved -->
+      <dialog
+        id="Cart-dialog"
+        aria-labelledby="Cart-dialog-title"
+        class="m-auto w-[calc(100%-2rem)] max-w-xl rounded-xl border border-line bg-raised p-0 text-ink shadow-2xl shadow-black/60 backdrop:bg-canvas/80 open:flex open:max-h-[85dvh] open:flex-col"
+      >
+        <div
+          class="flex items-center justify-between gap-4 border-b border-line px-4 py-3 sm:px-5"
+        >
+          <h2
+            id="Cart-dialog-title"
+            class="font-display text-2xl leading-tight"
+          >
+            Cart results
+          </h2>
+          <form method="dialog">
+            <button
+              id="close"
+              aria-label="Close Cart results"
+              class="grid size-10 place-items-center rounded-full text-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-surface hover:text-ink active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <svg
+                class="size-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="clear-cart-button"
+              class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
+            >
+              Clear Cart
+            </button>
+          </form>
+        </div>
+        <p
+          id="Cart-message"
+          role="status"
+          class="px-4 py-6 text-center text-base leading-relaxed text-muted text-pretty empty:py-0 sm:px-5"
+        ></p>
+        <ul
+          id="Cart-results"
+          class="flex-1 divide-y divide-line overflow-y-auto overscroll-contain px-2 py-1 sm:px-3"
+        ></ul>
+        <div
+          class="flex items-center justify-between border-t border-gray-200 px-4 py-3 sm:px-5 font-semibold"
+        >
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </dialog>
+
       <div
         id="product-container"
         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
